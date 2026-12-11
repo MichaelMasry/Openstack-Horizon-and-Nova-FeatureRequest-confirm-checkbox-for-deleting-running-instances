@@ -1,0 +1,22 @@
+{% extends "project/images/images/meta_plain_widget.html" %}
+
+{% block formfield %}
+  <select
+    name="{{ name }}"
+    class="form-control"
+    id="{{ id }}"
+    {% if disabled or readonly %}
+    disabled="disabled"
+    {% endif %}
+   >
+   {% for choice in choices %}
+     <option
+       label="{{ choice }}"
+       value="{{ choice }}"
+       {% if choice == value %}
+       selected="selected"
+       {% endif %}
+     >{{ choice }}</option>
+   {% endfor %}
+  </select>
+{% endblock %}
